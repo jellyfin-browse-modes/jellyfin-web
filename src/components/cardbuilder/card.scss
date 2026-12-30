@@ -907,56 +907,60 @@ button::-moz-focus-inner {
     cursor: default;
 }
 
-/* The poster sits on a solid scrim so its transparency reads as a ghost against the card,
-   not against the page background. */
+/* Translucent theme-tinted sleeve wrapping the shrunken poster and the "Coming soon" bottom band. */
 .comingSoonCard .cardImageContainer {
-    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 42%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 45%, transparent);
+}
+
+.comingSoonArtSlot {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 6px 2px;
+    box-sizing: border-box;
 }
 
 .comingSoonPoster {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
+    height: 95%;
+    max-width: 100%;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     border: none;
-    opacity: 0.3;
+    border-radius: 6px;
+    opacity: 0.86;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .comingSoonPlaceholder {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
+    height: 95%;
+    max-width: 100%;
+    aspect-ratio: 2 / 3;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0.5em;
+    box-sizing: border-box;
+    border-radius: 6px;
     text-align: center;
-    background-color: #242424;
-    color: #888;
+    background-color: rgba(0, 0, 0, 0.35);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .comingSoonBanner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 1;
-    // Portrait cards are 2:3, so the corner-to-corner diagonal sits at ~56.31deg. A strip 119%
-    // of the card width, centered and rotated to that angle, spans ~66% of the full diagonal.
-    width: 119%;
-    padding: 0.4em 0.3em;
-    background-color: rgba(0, 0, 0, 0.25);
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 1.5em;
-    font-weight: 600;
-    line-height: 1.3;
+    width: 100%;
+    padding: 4px 0 5px;
+    color: #fff;
+    font-size: 0.78em;
+    font-weight: 700;
+    line-height: 1.2;
     text-align: center;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
-    transform: translate(-50%, -50%) rotate(56.31deg);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     pointer-events: none;
 }

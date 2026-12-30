@@ -25,18 +25,20 @@ const ComingSoonCard: FC<ComingSoonCardProps> = ({ title }) => (
                         {title.Rank != null && (
                             <Box className='cardRankBadge'>{title.Rank}</Box>
                         )}
-                        {title.PosterUrl ? (
-                            <img
-                                className='comingSoonPoster'
-                                src={title.PosterUrl}
-                                alt={title.Title ?? ''}
-                                referrerPolicy='no-referrer'
-                            />
-                        ) : (
-                            <div className='comingSoonPlaceholder'>
-                                {title.Title}
-                            </div>
-                        )}
+                        <div className='comingSoonArtSlot'>
+                            {title.PosterUrl ? (
+                                <img
+                                    className='comingSoonPoster'
+                                    src={title.PosterUrl}
+                                    alt={title.Title ?? ''}
+                                    referrerPolicy='no-referrer'
+                                />
+                            ) : (
+                                <div className='comingSoonPlaceholder'>
+                                    {title.Title}
+                                </div>
+                            )}
+                        </div>
                         <div className='comingSoonBanner'>
                             {globalize.translate('ComingSoon')}
                         </div>
