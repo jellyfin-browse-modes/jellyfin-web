@@ -39,15 +39,21 @@ const TOPRATED_SOURCES: readonly BrowseSource[] = [
 export const DEFAULT_BROWSE_SOURCE = 'tmdb';
 
 /**
- * The lists offered on a Shows library. Only TMDb carries series data; IMDb, Letterboxd and
- * Rotten Tomatoes are movie-only, so they are hidden on shows.
+ * The lists offered on the Trending tile for a Shows library, in display order. TMDb plus the
+ * snapshot series lists.
  */
-const TRENDING_SOURCES_SHOWS: readonly BrowseSource[] =
-    TRENDING_SOURCES.filter(source => source.id === 'tmdb');
+const TRENDING_SOURCES_SHOWS: readonly BrowseSource[] = [
+    { id: 'tmdb', label: 'TMDb Trending', color: '#01B4E4' },
+    { id: 'imdb-shows', label: 'IMDb Popular Shows', color: '#F5C518' },
+    { id: 'rottentomatoes-shows', label: 'Rotten Tomatoes Popular Shows', color: '#FA320A' }
+];
 
-/** No snapshot source carries a top-rated series list yet, so shows are TMDb-only. */
-const TOPRATED_SOURCES_SHOWS: readonly BrowseSource[] =
-    TOPRATED_SOURCES.filter(source => source.id === 'tmdb');
+/** The lists offered on the Top Rated tile for a Shows library, in display order. */
+const TOPRATED_SOURCES_SHOWS: readonly BrowseSource[] = [
+    { id: 'tmdb', label: 'TMDb Top Rated', color: '#01B4E4' },
+    { id: 'imdb-shows', label: 'IMDb Top 250 Shows', color: '#F5C518' },
+    { id: 'rottentomatoes-shows', label: 'Rotten Tomatoes Top Shows', color: '#FA320A' }
+];
 
 /** The sources rendered as tiles for a given ranked view and library kind. */
 export const getEnabledSources = (viewType: LibraryTab, isShows = false): readonly BrowseSource[] => {

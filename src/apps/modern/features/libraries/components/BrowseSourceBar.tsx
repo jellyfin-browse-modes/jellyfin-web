@@ -19,8 +19,10 @@ interface BrowseSourceBarProps {
 const SOURCE_LOGOS: Record<string, string> = {
     tmdb: tmdbLogo,
     imdb: imdbLogo,
+    'imdb-shows': imdbLogo,
     letterboxd: letterboxdLogo,
-    rottentomatoes: rottentomatoesLogo
+    rottentomatoes: rottentomatoesLogo,
+    'rottentomatoes-shows': rottentomatoesLogo
 };
 
 /**
