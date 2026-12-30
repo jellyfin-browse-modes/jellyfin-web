@@ -5,7 +5,6 @@ import React, { type FC } from 'react';
 
 import imdbLogo from 'assets/icons/sources/imdb.png';
 import letterboxdLogo from 'assets/icons/sources/letterboxd.png';
-import netflixLogo from 'assets/icons/sources/netflix.png';
 import rottentomatoesLogo from 'assets/icons/sources/rottentomatoes.png';
 import tmdbLogo from 'assets/icons/sources/tmdb.png';
 import type { BrowseSource } from '../constants/browseSources';
@@ -20,9 +19,6 @@ interface BrowseSourceBarProps {
 const SOURCE_LOGOS: Record<string, string> = {
     tmdb: tmdbLogo,
     imdb: imdbLogo,
-    netflix: netflixLogo,
-    'netflix-au': netflixLogo,
-    'netflix-ph': netflixLogo,
     letterboxd: letterboxdLogo,
     rottentomatoes: rottentomatoesLogo
 };

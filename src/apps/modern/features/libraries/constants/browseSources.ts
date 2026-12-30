@@ -17,15 +17,11 @@ export interface BrowseSource {
 }
 
 /**
- * The lists offered on the Trending tile, in display order. Netflix is trending-only; TMDb and
- * IMDb serve both.
+ * The lists offered on the Trending tile, in display order. TMDb and IMDb serve both.
  */
 const TRENDING_SOURCES: readonly BrowseSource[] = [
     { id: 'tmdb', label: 'TMDb Trending', color: '#01B4E4' },
-    { id: 'imdb', label: 'IMDb Most Popular', color: '#F5C518' },
-    { id: 'netflix', label: 'Netflix Global', color: '#E50914' },
-    { id: 'netflix-au', label: 'Netflix Australia', color: '#E50914' },
-    { id: 'netflix-ph', label: 'Netflix Philippines', color: '#E50914' }
+    { id: 'imdb', label: 'IMDb Most Popular', color: '#F5C518' }
 ];
 
 /**
@@ -43,11 +39,11 @@ const TOPRATED_SOURCES: readonly BrowseSource[] = [
 export const DEFAULT_BROWSE_SOURCE = 'tmdb';
 
 /**
- * The lists offered on a Shows library. Only TMDb and Netflix carry series data; IMDb,
- * Letterboxd and Rotten Tomatoes are movie-only, so they are hidden on shows.
+ * The lists offered on a Shows library. Only TMDb carries series data; IMDb, Letterboxd and
+ * Rotten Tomatoes are movie-only, so they are hidden on shows.
  */
 const TRENDING_SOURCES_SHOWS: readonly BrowseSource[] =
-    TRENDING_SOURCES.filter(source => source.id === 'tmdb' || source.id.startsWith('netflix'));
+    TRENDING_SOURCES.filter(source => source.id === 'tmdb');
 
 /** No snapshot source carries a top-rated series list yet, so shows are TMDb-only. */
 const TOPRATED_SOURCES_SHOWS: readonly BrowseSource[] =

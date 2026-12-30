@@ -46,7 +46,7 @@ const ItemsView: FC = () => {
     } = useLibrary();
     const viewType = content?.viewType ?? LibraryTab.Movies;
     const isRankedView = viewType === LibraryTab.Trending || viewType === LibraryTab.TopRated;
-    // Snapshot movie sources (IMDb, Letterboxd, RT) don't apply to shows; Netflix and TMDb do.
+    // Snapshot movie sources (IMDb, Letterboxd, RT) don't apply to shows; TMDb does.
     const isShows = collectionType === CollectionType.Tvshows;
     const browseSources = getEnabledSources(viewType, isShows);
     const libraryViewSettings = viewSettings ?? getDefaultLibraryViewSettings(viewType);
