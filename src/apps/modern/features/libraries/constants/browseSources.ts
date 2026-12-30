@@ -51,8 +51,7 @@ const TRENDING_SOURCES_SHOWS: readonly BrowseSource[] = [
 /** The lists offered on the Top Rated tile for a Shows library, in display order. */
 const TOPRATED_SOURCES_SHOWS: readonly BrowseSource[] = [
     { id: 'tmdb', label: 'TMDb Top Rated', color: '#01B4E4' },
-    { id: 'imdb-shows', label: 'IMDb Top 250 Shows', color: '#F5C518' },
-    { id: 'rottentomatoes-shows', label: 'Rotten Tomatoes Top Shows', color: '#FA320A' }
+    { id: 'imdb-shows', label: 'IMDb Top 250 Shows', color: '#F5C518' }
 ];
 
 /** The sources rendered as tiles for a given ranked view and library kind. */
